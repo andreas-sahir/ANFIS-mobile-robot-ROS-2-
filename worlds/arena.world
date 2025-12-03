@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="anfis_arena">
+    <!-- Lighting -->
+    <include><uri>model://sun</uri></include>
+    
+    <!-- Ground -->
+    <include>
+      <uri>model://ground_plane</uri>
+      <pose>0 0 -0.1 0 0 0</pose>
+    </include>
+    
+    <!-- Outer Boundary Walls (15x15 arena) -->
+    <model name="outer_walls">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="walls">
+        <!-- North wall -->
+        <collision name="north"><pose>0 7.5 0.5 0 0 0</pose><geometry><box><size>15 0.2 1</size></box></geometry></collision>
+        <visual name="north_v"><pose>0 7.5 0.5 0 0 0</pose><geometry><box><size>15 0.2 1</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual>
+        
+        <!-- South wall -->
+        <collision name="south"><pose>0 -7.5 0.5 0 0 0</pose><geometry><box><size>15 0.2 1</size></box></geometry></collision>
+        <visual name="south_v"><pose>0 -7.5 0.5 0 0 0</pose><geometry><box><size>15 0.2 1</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual>
+        
+        <!-- West wall -->
+        <collision name="west"><pose>-7.5 0 0.5 0 0 0</pose><geometry><box><size>0.2 15 1</size></box></geometry></collision>
+        <visual name="west_v"><pose>-7.5 0 0.5 0 0 0</pose><geometry><box><size>0.2 15 1</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual>
+        
+        <!-- East wall -->
+        <collision name="east"><pose>7.5 0 0.5 0 0 0</pose><geometry><box><size>0.2 15 1</size></box></geometry></collision>
+        <visual name="east_v"><pose>7.5 0 0.5 0 0 0</pose><geometry><box><size>0.2 15 1</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+    
+    <!-- Static Internal Walls (maze structure) -->
+    <model name="static_maze">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="maze_walls">
+        <!-- Vertical wall near center -->
+        <collision name="v1"><pose>0.0 -4.0 0.5 0 0 0</pose><geometry><box><size>0.2 6.0 1.0</size></box></geometry></collision>
+        <visual name="v1_v"><pose>0.0 -4.0 0.5 0 0 0</pose><geometry><box><size>0.2 6.0 1.0</size></box></geometry><material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+        
+        <!-- Horizontal wall left -->
+        <collision name="h1"><pose>-4.0 -3.0 0.5 0 0 0</pose><geometry><box><size>5.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="h1_v"><pose>-4.0 -3.0 0.5 0 0 0</pose><geometry><box><size>5.0 0.2 1.0</size></box></geometry><material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+        
+        <!-- Horizontal wall right -->
+        <collision name="h2"><pose>4.0 -3.0 0.5 0 0 0</pose><geometry><box><size>5.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="h2_v"><pose>4.0 -3.0 0.5 0 0 0</pose><geometry><box><size>5.0 0.2 1.0</size></box></geometry><material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+        
+        <!-- Corner wall top-right -->
+        <collision name="corner1"><pose>4.0 4.0 0.5 0 0 0</pose><geometry><box><size>0.2 4.0 1.0</size></box></geometry></collision>
+        <visual name="corner1_v"><pose>4.0 4.0 0.5 0 0 0</pose><geometry><box><size>0.2 4.0 1.0</size></box></geometry><material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+        
+        <collision name="corner2"><pose>4.0 4.0 0.5 0 0 0</pose><geometry><box><size>4.0 0.2 1.0</size></box></geometry></collision>
+        <visual name="corner2_v"><pose>4.0 4.0 0.5 0 0 0</pose><geometry><box><size>4.0 0.2 1.0</size></box></geometry><material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="movable_wall">
+    <static>true</static>
+    <link name="link">
+      <!-- Bottom wall (always present) -->
+      <!-- Size: 3m wide, 0.2m thick, 1m high -->
+      <collision name="bottom">
+        <pose>0.0 1.5 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.0 0.2 1.0</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="bottom_v">
+        <pose>0.0 1.5 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>3.0 0.2 1.0</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.4 0.2 1</ambient>
+        </material>
+      </visual>
+      
+      <!-- Left wall -->
+      <!-- Size: 3m tall, 0.2m thick, 1m high -->
+      <collision name="left">
+        <pose>-1.4 0.0 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 3.0 1.0</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="left_v">
+        <pose>-1.4 0.0 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 3.0 1.0</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.4 0.2 1</ambient>
+        </material>
+      </visual>
+      
+      <!-- Right wall -->
+      <collision name="right">
+        <pose>1.4 0.0 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 3.0 1.0</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="right_v">
+        <pose>1.4 0.0 0.5 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 3.0 1.0</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.4 0.2 1</ambient>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
